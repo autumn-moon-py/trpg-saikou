@@ -241,9 +241,11 @@ export function getDiceMaidStString (
     } = deriveAttributes || {}
     const sanNow = san.now == null || san.now === '' ? san.start : san.now
     const mov = battleAttributes?.mov ?? ''
+    // 精神固化：0 未激活，1 激活
+    const hardened = pc.status?.mental?.hardened ? 1 : 0
     // 骰娘导入 带名字
     const attributesString = `${ pc.name }-力量${ str }str${ str }敏捷${ dex }dex${ dex }体质${ con }con${ con }外貌${ app }app${ app }智力${ int }灵感${ int }int${ int }意志${ pow }pow${ pow }体型${ siz }siz${ siz }教育${ edu }edu${ edu }幸运${ luc }运气${ luc }luck${ luc }`
-    const deriveAttributesString = `hp${ hp.start }体力${ hp.start }mp${ mp.start }魔法${ mp.start }san${ sanNow }理智${ sanNow }理智值${ sanNow }san值${ sanNow }mov${ mov }移动力${ mov }`
+    const deriveAttributesString = `hp${ hp.start }体力${ hp.start }mp${ mp.start }魔法${ mp.start }san${ sanNow }理智${ sanNow }理智值${ sanNow }san值${ sanNow }mov${ mov }移动力${ mov }精神固化${ hardened }`
     let skillString = ''
 
     const pcPointsMap: Record<string, SkillPoint> = {}
